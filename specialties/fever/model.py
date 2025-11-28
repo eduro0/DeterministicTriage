@@ -1,7 +1,7 @@
 from ..base import SpecialtyModel
 from .icl import FEVER_EXTRACTION_TEMPLATE, FEVER_ICL_EXAMPLES
 from core.models import PatientContext
-from utils.parsing import _safe_bool, _parse_time_str, _safe_float, _duration_2_days, _temp_2_celcius
+from utils.parsing import _safe_bool, _duration_2_days, _temp_2_celcius
 from typing import Optional, Any
 
 
@@ -69,8 +69,7 @@ class FeverModel(SpecialtyModel):
                 self.temperature_celsius = _temp_2_celcius(temp_json['degrees'], temp_json['temp_unit'].lower())
         
         # Symptom flags
-        sym_flags = extracted_data.get("symptoms_presence_flag", {}) or {}
-        bool_map = {
+        general_map = {
             "lethargy": "lethargy",
             "irritability": "irritability",
             "non_blanching_rash": "non_blanching_rash",
@@ -78,12 +77,9 @@ class FeverModel(SpecialtyModel):
             "pale_skin": "pale_skin",
             "weak_pulses": "weak_pulses",
             "immunosuppressed": "immunosuppressed",
+            "recent_tropical_travel": "recent_tropical_travel"
         }
         
-        for temp_key, raw_val in sym_flags.items():
-            val = _safe_bool(raw_val)
-            setattr(self, bool_map[temp_key], val)
-        
-        # Travel flag
-        if rt := extracted_data.get("recent_tropical_travel_flag"):
-            self.recent_tropical_travel_flag = _safe_bool(rt)
+        for extraction_key, cls_key in general_map.items(): 
+            val = _safe_bool(extracted_data.get(extraction_key))
+            setattr(self, cls_key, val)

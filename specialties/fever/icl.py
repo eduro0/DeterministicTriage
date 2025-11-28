@@ -7,16 +7,14 @@ FEVER_EXTRACTION_TEMPLATE = """{
         "degrees": "number",
         "temp_unit": ["celcius", "fahrenheit"]
     },
-    "symptoms_presence_flag": {
-        "lethargy": ["True", "False"],
-        "irritability": ["True", "False"],
-        "non_blanching_rash": ["True", "False"],
-        "cold_extremities": ["True", "False"],
-        "pale_skin": ["True", "False"],
-        "weak_pulses": ["True", "False"],
-        "immunosuppressed": ["True", "False"]
-        },
-    "recent_tropical_travel_flag": ["True", "False"]
+    "lethargy": ["True", "False"],
+    "irritability": ["True", "False"],
+    "non_blanching_rash": ["True", "False"],
+    "cold_extremities": ["True", "False"],
+    "pale_skin": ["True", "False"],
+    "weak_pulses": ["True", "False"],
+    "immunosuppressed": ["True", "False"],
+    "recent_tropical_travel": ["True", "False"]
 }"""
 
 FEVER_ICL_EXAMPLES = []

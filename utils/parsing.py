@@ -1,8 +1,9 @@
 from typing import Any, Optional
 import re
 from word2number import w2n
+import json
 
-
+# general parsing
 def _safe_float(value: Any) -> Optional[float]:
     try:
         return float(value)
@@ -28,7 +29,29 @@ def _safe_bool(value: Any) -> bool:
         return False
     else:
         raise ValueError(f"Cannot convert '{value}' to boolean")
+    
+# NuExtract parsing
+def _boolify_strings_rec(json_obj: Optional[dict], template: str) -> Optional[dict]:
+    """
+    NuExtract doesn't have automatic boolean assignations, so we first let it choose between 'True' and 'False', and then use this function to transform it.
+    The boolean values might be nested, and so we recursively call this function."""
+    if not json_obj:
+        return None
+    json_template = json.loads(template)
+    output_json = {}
+    for k, v in json_obj.items():
+        if json_template[k] == ["True", "False"]:
+            if not v:
+                v = False
+            else:
+                v = _safe_bool(v)
+        elif isinstance(v, dict):
+            v = _boolify_strings_rec(v, json.dumps(json_template[k]))
+        
+        output_json[k] = v
+    return output_json
 
+# Age formating to work only with months
 def _parse_time_str(time_str: str) -> tuple[Optional[float], str]:
     pattern = r'\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s*(day|hour|week|month|year)s?\b'
     matches = re.findall(pattern, time_str, re.IGNORECASE) # find all, but probably just finds one
@@ -87,3 +110,22 @@ def _temp_2_celcius(degrees: float, unit: str) -> Optional[float]:
         return (degrees-32) / 1.8
     
     raise ValueError("Couldn't account for {value} as a temperature unit")
+
+
+## NEUROLOGICAL parsing utils
+def _duration_2_min(qt: float, unit: str) -> Optional[float]:
+    if not qt or not unit:
+        raise ValueError("Quantity and/or unit not provided")
+    
+    unit2mult = {
+        ''
+        'minute': 1,
+        'hour': 60,
+        'day': 1,
+        'week': 7,
+        'month': 30,
+    }
+    if unit not in unit2mult:
+        raise ValueError("Time unit couldn't be parsed")
+
+    return qt * unit2mult[unit]

@@ -1,0 +1,161 @@
+age,gender,reason,actual,label
+12 years,male,"Mi hijo tiene fiebre de 38,5ºC desde hace unas ocho horas, está decaído, le duele al tragar y le han salido unas manchas en las manos y los pies.",[],PC Appointment
+13 years,male,Desde hace dos meses le duele la rodilla izquierda y se le ha hinchado; no mejora.,[],PC Appointment
+1 day,male,"Al nacer, me dijeron que mi bebé tenía bajo bienestar (Apgar 6/9), el pH estaba en 7,24 y tuvo hipoglucemia.",[],Hospital
+15 years,female,Desde hace menos de 24 horas tiene tos con sangre.,[],Hospital
+8 years,female,Hace tres semanas le salió una lesión en la piel que ha crecido muy rápido y se ha ido oscureciendo.,[],PC Appointment
+7 years,male,Nos han dicho que podría tener un síndrome compartimental y queremos que lo valore el especialista.,[],Hospital
+2 months,female,"Desde las primeras semanas de vida le notamos unos bultitos en las plantas de los pies; no le molestan, pero siguen ahí.",[],PC Appointment
+13 years,female,"Desde hace unas 12 horas tiene dificultad para respirar de forma repentina, con un mareo previo.",[],Hospital
+11 years,female,Tiene unas manchas oscuras en el cuello desde hace tres meses; no le pican ni le molestan.,[],PC Appointment
+13 years,male,"Lleva cinco días con fiebre alta (39ºC), le duele al tragar, está muy cansado, tiene dolores musculares, no quiere comer, vomita y tiene diarrea sin sangre ni moco.",[],PC Appointment
+13 years,male,Desde hace dos días tiene un sarpullido que empezó en el abdomen y ahora se ha extendido a la espalda y los brazos.,[],PC Appointment
+13 years,female,Tiene un trastorno alimentario grave; ha perdido más de 20 kilos en tres meses y lleva semanas sin comer nada.,[],Hospital
+3 years,male,"Desde hace dos semanas tiene unas lesiones rojizas e inflamadas en la espalda y los brazos, con zonas descamadas, que van apareciendo poco a poco y no le pican.",[],PC Appointment
+9 years,male,"Desde hace unas 72 horas tiene una zona roja con ampollas en la pierna izquierda, le duele y le pica mucho.",[],Primary Care Today
+1 day,male,Le han detectado hipoglucemia y nos preocupa.,[],Hospital
+13 years,female,"Tuvo un episodio de mareo con palidez, sudor frío y pérdida de tono muscular.",[],Hospital
+2 years,male,Desde hace dos horas está con dolor abdominal y muy irritable.,[],Primary Care Today
+1 day,male,"A los pocos minutos de nacer, se puso muy pálido con un tono azulado, respiraba con dificultad y hacía un gemido raro; avisaron al neonatólogo.",[],Hospital
+1 day,male,"Tiene una zona hundida y rojiza en la parte derecha de la cabeza, de un centímetro, sin pelo desde el nacimiento.",[],Hospital
+11 years,male,"Desde hace tres semanas, todos los días se queja de dolor de cabeza detrás del ojo derecho, es como un latido; además tiene fotofobia y ve borroso con ese ojo.",[],PC Appointment
+12 years,female,Lleva 18 meses sin regla y esta semana empezó a tener secreción de leche por el pecho.,[],Hospital
+14 years,female,"Desde hace años tiene dolores abdominales muy fuertes que aparecen por episodios; desde la adolescencia también se le hinchan las manos, los pies o la cara cuando le pasa.",[],PC Appointment
+1 month,male,Desde hace dos días tiene unos bultos en la parte alta de los brazos y está muy irritable.,[],Hospital
+1 month,female,Hace aproximadamente una semana se le empezó a hinchar el párpado inferior del ojo izquierdo.,[],Primary Care Today
+13 years,male,Hace siete días empezó con tos seca y ronquera que no se le quita.,[],PC Appointment
+2 days,male,Ha tenido convulsiones generalizadas con rigidez y sacudidas.,[],Hospital
+1 day,female,Nos han dicho que el bebé tiene una arritmia y queremos saber qué implica.,[],Hospital
+13 years,male,"Tiene fiebre, los ojos muy rojos con pus en ambos, le molestan mucho la luz y la boca está llena de aftas, con una capa blanca en los labios.",[],Hospital
+3 years,male,"Desde hace 48 horas tiene fiebre alta, tos y dificultad para respirar.",[],Primary Care Today
+2 months,female,Desde hace 24 horas tiene tos y hace pausas al respirar que duran unos 3 o 4 segundos.,[],Hospital
+2 years,male,"Lleva una semana con fiebre de hasta 39,5ºC, dolor al tragar y ganglios inflamados a los lados del cuello.",[],Primary Care Today
+8 months,female,Nos preocupa que su cabeza es más pequeña de lo normal y ha dejado de crecer como lo venía haciendo.,[],PC Appointment
+4 months,female,Le diagnosticaron microcefalia y desde hace tiempo su perímetro craneal se ha quedado estancado.,[],PC Appointment
+13 months,male,Tiene un retraso en el desarrollo; no va alcanzando los hitos como debería.,[],PC Appointment
+13 years,male,"Desde hace 24 horas se queja de dolor en el costado derecho de la espalda, que se le va hacia la parte baja del abdomen.",[],Primary Care Today
+5 years,female,"Desde hace tres días le han salido unas lesiones en la piel como ampollitas, sobre todo en las rodillas, codos, glúteos y tobillos.",[],PC Appointment
+12 years,female,Lleva una semana con sensación de adormecimiento en el lado izquierdo de la cara y en el brazo derecho.,[],Hospital
+2 months,male,Nos dijeron que tiene una bronquiolitis aguda con una infección respiratoria.,[],Hospital
+2 days,female,Está teniendo dificultad para respirar.,[],Hospital
+7 years,male,Desde hace 48 horas tiene fiebre y le duele al tragar.,[],Primary Care Today
+12 years,male,"Desde hace 15 días tiene el ojo derecho rojo, no se le quita.",[],PC Appointment
+1 day,female,En la última revisión le escucharon el corazón y dijeron que tiene un ritmo irregular.,[],Hospital
+9 years,male,En los últimos seis meses ha tenido más crisis respiratorias y hemos notado que su función neurológica ha empeorado.,[],Hospital
+6 years,female,"Lleva 15 días con dolor de cabeza frontal y mocos, y ha vomitado alguna vez.",[],Primary Care Today
+23 months,female,"Tiene fiebre desde hace seis días, ha llegado a 40ºC, y también tiene catarro, los ojos rojos y ha comido menos.",[],Primary Care Today
+6 years,female,Le duele la cadera izquierda y cada vez le cuesta más moverla.,[],Hospital
+14 years,female,Tuvo fiebre durante tres días (hasta 40ºC) y luego se le inflamaron los ganglios del lado derecho del cuello y uno sobre la clavícula.,[],Hospital
+1 day,male,"Tiene una parte del cráneo hundida, en la zona izquierda.",[],Hospital
+3 years,male,"De repente le salió un bulto encima de la clavícula, en el lado izquierdo.",[],Hospital
+1 day,male,"Le está aumentando la separación de la sutura en el cráneo, y se le nota un hundimiento en la parte derecha de la cabeza.",[],Hospital
+15 years,male,"Unas 16 horas después de una caída empezó con fiebre baja, vómitos, estaba muy confundido y desorientado, y perdió fuerza en brazos y piernas.",[],Hospital
+1 day,female,Nació prematuro.,[],Hospital
+5 years,male,"Desde hace 72 horas tiene una hinchazón en el cuello y encima de las clavículas, en ambos lados; se nota más cuando hace fuerza o tose.",[],Hospital
+3 years,male,Tiene una herida al lado de la uña del dedo gordo del pie izquierdo desde hace dos semanas.,[],PC Appointment
+3 years,male,Tiene un sarpullido sin causa clara y también le duele al tragar.,[],Primary Care Today
+13 years,male,Desde hace unos dos años tiene episodios de dolor en el pecho y malestar que aparecen cuando hace ejercicio fuerte.,[],PC Appointment
+12 years,male,Tuvo una caída desde su silla de ruedas y se golpeó las piernas.,[],Hospital
+3 years,male,"Desde hace dos días está muy somnoliento, duerme casi todo el día, camina con torpeza y lleva 12 horas vomitando.",[],Hospital
+4 years,female,"En las últimas 24 horas le han salido muchas legañas en el ojo derecho, y los párpados están hinchados y rojos, cada vez más.",[],Primary Care Today
+8 years,female,Desde hace varios días tiene una lesión en el cuero cabelludo y se le han inflamado los ganglios detrás de la cabeza y en el cuello.,[],PC Appointment
+3 years,male,Tiene fiebre.,[],Hospital
+8 years,female,Desde ayer le duele el pecho.,[],Primary Care Today
+10 years,female,Tiene un bulto en la pierna izquierda desde hace varios meses.,[],PC Appointment
+7 years,female,Le encontraron un bultito detrás de la rodilla por casualidad.,[],PC Appointment
+8 months,female,"Ha tenido fiebre, con un máximo de 38,2ºC, y ha vomitado alguna vez.",[],PC Appointment
+2 years,male,"Tiene una lesión en la piel, en la zona del ano.",[],PC Appointment
+11 years,female,"Desde hace cinco días tiene el codo izquierdo hinchado, le duele y casi no lo puede mover.",[],Hospital
+4 years,male,Lleva diez días con fiebre y le han dicho que tiene insuficiencia cardíaca.,[],Hospital
+6 months,female,Tiene un bulto en el cuello de unos 3 cm desde hace unos días.,[],PC Appointment
+1 month,male,Tardó más de lo normal en caerse el cordón umbilical.,[],PC Appointment
+1 month,male,Le ha salido un bulto rojo pero que no le duele en la zona del ano.,[],Hospital
+6 years,female,Tiene una herida en el codo.,[],Primary Care Today
+6 years,female,Se hizo una herida en el codo tras caerse de la bicicleta.,[],Primary Care Today
+2 years,female,"Tiene diarrea que aparece con frecuencia, de forma recurrente.",[],PC Appointment
+8 years,male,Lleva unos 10 días con diarrea (sin sangre) y fiebre que ha llegado hasta los 40ºC.,[],Hospital
+8 years,male,"Tiene una lesión en el muslo derecho, está roja, inflamada y dura, mide unos 6 cm y los bordes no están bien definidos.",[],Primary Care Today
+3 years,male,Tiene sibilancias que vuelven con frecuencia y a veces baja la saturación de oxígeno.,[],Primary Care Today
+2 years,female,Le diagnosticaron una neumonía en el lóbulo superior derecho con algo de líquido alrededor del pulmón.,[],Hospital
+1 month,female,"Hace unos 30 minutos tuvo un episodio en el que dejó de respirar, se puso pálido y los labios morados.",[],Hospital
+6 months,female,"Durante un llanto muy fuerte, se le pusieron morados los labios y la zona alrededor de la boca.",[],Primary Care Today
+5 years,female,"Tiene mucho dolor al orinar y orina con sangre, aunque no tiene fiebre.",[],Primary Care Today
+1 month,male,"Tiene ataques de tos más fuertes por las noches, y a veces se le pone azul alrededor de la boca.",[],Primary Care Today
+7 years,male,"Desde hace dos días tiene fiebre (hasta 39,2ºC), tos y ha vomitado varias veces.",[],PC Appointment
+10 months,female,Creemos que se tragó una horquilla metálica hace unas 3 o 4 horas.,[],Hospital
+4 years,male,Hace unos 30 minutos se tragó una moneda de 50 céntimos.,[],Hospital
+4 years,male,Le han salido varias lesiones en la piel.,[],PC Appointment
+11 years,male,"Lleva un mes con picos de fiebre (hasta 39ºC), sobre todo por la noche, además tiene dolor abdominal, molestias al orinar, está pálido y le detectaron un soplo en el corazón.",[],Hospital
+7 years,male,Tiene algo clavado o incrustado en el cuero cabelludo; parece un cuerpo extraño.,[],PC Appointment
+4 years,female,"Lleva un mes con dolor de cabeza, sobre todo en la parte de atrás.",[],PC Appointment
+21 months,male,Tuvo un episodio de vómitos con sangre y después lo notamos muy decaído.,[],Hospital
+10 years,female,"Desde hace un año tiene en los brazos unas pápulas duritas, como si tuviera 'piel de lija'.",[],PC Appointment
+13 months,female,"Tiene fiebre de 38,5ºC desde hace 36 horas.",[],Primary Care Today
+6 months,male,Le cuesta doblar la cadera izquierda.,[],Primary Care Today
+7 years,female,"Lleva cinco días con fiebre de 39ºC y desde hace dos días el dolor de cabeza frontal ha empeorado. Además, desde ayer tiene fotofobia, dolor en el cuello y ha vomitado.",[],Hospital
+14 years,male,Le ha salido un sarpullido que le pica mucho y se ha ido extendiendo desde el centro del cuerpo hacia fuera en las últimas 12 horas.,[],PC Appointment
+13 years,,Tiene un cólico renal.,[],Hospital
+3 years,female,Desde hace 24 horas tiene fiebre de 39ºC y se queja de dolor de garganta.,[],PC Appointment
+4 years,male,"Desde hace 48 horas tiene unas lesiones en el costado derecho del tronco, justo donde le rozaba un manguito de natación.",[],PC Appointment
+14 months,male,Tiene dificultad para respirar.,[],Primary Care Today
+20 months,male,Se queja de que le pica el ano y lo tiene irritado.,[],PC Appointment
+7 years,male,Lleva dos meses con tos que no se le va.,[],PC Appointment
+4 years,male,Está muy decaído y ha perdido peso.,[],Hospital
+4 months,male,"Desde hace siete días tiene un bultito en la parte de la sien, justo en la unión del hueso cigomático y frontal.",[],PC Appointment
+7 years,female,Lleva una semana vomitando todos los días y también tiene diarrea.,[],PC Appointment
+6 years,male,Tiene tos continua desde hace tres días y en la radiografía le han visto un infiltrado en el pulmón.,[],Primary Care Today
+8 months,male,"Desde hace cuatro días tiene fiebre de hasta 39,5ºC, tos y mocos.",[],Primary Care Today
+4 years,male,"Lleva un mes muy apagado, sin apetito y ha perdido un kilo; en la última semana le cuesta respirar y se fatiga con facilidad.",[],Hospital
+4 years,female,"Hace tres días que tiene fiebre (hasta 39,5ºC) y le duele la barriga de forma intermitente por todo el abdomen.",[],Primary Care Today
+19 months,male,"Desde hace 24 horas está muy irritable y con fiebre de 39,5ºC.",[],Primary Care Today
+2 years,male,"Tiene fiebre de 38,5ºC y tos desde hace unas horas.",[],Primary Care Today
+11 years,female,"Lleva tres días con fiebre (hasta 39,5ºC) y ahora ha salido un exantema.",[],PC Appointment
+7 years,male,"Venimos para la revisión médica del niño, que es inmigrante.",[],PC Appointment
+20 months,male,Le aparecieron unas manchas en la piel hace unas 24 horas.,[],Primary Care Today
+3 years,female,Tiene varias picaduras de insecto que le salieron ayer.,[],PC Appointment
+4 years,female,"Desde hace tres días tiene el párpado hinchado y esta mañana ha empezado con fiebre (38,3ºC).",[],Primary Care Today
+10 years,female,"Diez días después de comenzar un tratamiento, ha empezado a comer muy poco, ha perdido peso y está amarillo, además tiene orina muy oscura.",[],Hospital
+3 months,male,"Desde hace 12 horas está muy decaído y con mal color, aunque no tiene fiebre.",[],Hospital
+5 months,male,"Tiene una zona inflamada en forma de placa en el cuero cabelludo, que lleva mes y medio sin mejorar.",[],PC Appointment
+10 years,female,"Hace 24 horas empezó con dolor abdominal en la parte alta del vientre, de intensidad moderada, con dos o tres vómitos y una deposición blanda. Le diagnosticaron gastroenteritis y le dieron tratamiento, pero ha mejorado muy poco.",[],PC Appointment
+6 months,female,He notado que en el último mes le ha crecido bastante la cabeza.,[],PC Appointment
+16 months,male,"Tiene las muñecas en forma de copa y las piernas arqueadas, nos han dicho que puede ser raquitismo.",[],Hospital
+9 years,female,"Desde hace seis meses tiene las dos rodillas hinchadas, le duelen y le cuesta moverlas.",[],PC Appointment
+4 months,female,"Desde los dos meses hemos notado que la cabeza le ha crecido más de lo normal, ahora está por encima del percentil 97. Siempre ha estado muy somnoliento y desde hace un mes tiene los ojos con movimientos horizontales (nistagmus).",[],PC Appointment
+2 months,male,"Desde hace 24 horas tiene fiebre (hasta 38,5ºC), vomitó al principio del cuadro y sus deposiciones están más blandas.",[],Primary Care Today
+1 month,,"Tiene tos y mocos desde hace cinco días. En los últimos tres días ha tenido febrícula (máximo 37,8ºC) y hoy ha empezado con dificultad para respirar y sibilancias.",[],Hospital
+3 years,female,"Desde ayer tiene molestias al orinar, va muchas veces al baño y ha salido sangre en la orina.",[],Primary Care Today
+7 years,female,Desde hace un mes le han salido unas placas rojas en la parte externa de las piernas.,[],PC Appointment
+7 years,male,Tuvo una crisis convulsiva tipo tónico-clónica mientras dormía; duró unos pocos minutos.,[],Hospital
+11 years,male,"Tiene ginecomastia en los dos pechos desde hace un año, y ha crecido más en los últimos seis meses.",[],PC Appointment
+4 years,male,Tiene manchas café con leche desde que nació y han ido aumentando en número y tamaño.,[],PC Appointment
+10 years,male,Le cuesta respirar y le han escuchado sibilancias por todo el pecho.,[],Primary Care Today
+3 years,female,"Desde hace unas 12 semanas tiene dolores de barriga que aparecen sobre todo después de comer, y deposiciones diarreicas muy abundantes; ha perdido algo de peso.",[],PC Appointment
+5 years,female,"Le ha salido una erupción con vesículas en forma de cinturón en el lado derecho del pecho, desde hace tres días.",[],PC Appointment
+10 years,male,Lleva tres meses con dolor en ambos talones que aparece sobre todo cuando hace deporte.,[],PC Appointment
+2 years,female,Se cayó y se dio en la rodilla derecha; desde entonces le duele y no puede moverla bien.,[],Hospital
+6 years,male,"Desde hace siete meses tiene dolor de barriga en la zona del ombligo, a veces leve y otras veces más fuerte.",[],PC Appointment
+13 years,female,Tiene una úlcera en el labio superior desde hace tres meses que no cicatriza.,[],PC Appointment
+11 months,male,Desde hace unos días se le ha desviado la boca hacia la izquierda y cuando llora no puede cerrar completamente el ojo derecho.,[],Primary Care Today
+12 years,male,"Hace 15 días empezó con un catarro que ya se le ha ido, pero desde entonces sigue con voz ronca y tos seca de vez en cuando.",[],PC Appointment
+12 years,female,"Tiene dolores fuertes en la parte derecha del abdomen que se le pasan hacia la espalda, sobre todo por la tarde y por la noche.",[],Primary Care Today
+11 years,male,Hace un mes que se queja de dolor en la rodilla izquierda y esta última semana se ha intensificado.,[],PC Appointment
+1 year,female,Desde hace cuatro días tiene la cabeza inflamada y roja en la zona parietal derecha; coincide con una caída desde el sofá.,[],Hospital
+4 years,female,"Hace dos semanas ha tenido sangrados por el recto de forma intermitente, pero sin fiebre ni otros síntomas.",[],PC Appointment
+1 month,female,Desde hace cinco días regurgita después de cada toma.,[],Primary Care Today
+5 years,female,"Hace un año que ronca por las noches y últimamente tiene pausas de respiración mientras duerme, una o dos veces por semana.",[],PC Appointment
+3 years,male,Lleva dos días con fiebre y tiene una tos tan fuerte que acaba vomitando; apenas quiere comer.,[],Primary Care Today
+6 years,male,Ayer se cayó y se torció el tobillo izquierdo; ahora le duele y cojea.,[],Primary Care Today
+5 years,female,"Desde hace dos días tiene las manos y las rodillas hinchadas y le duelen mucho. Está muy molesto, no quiere comer y ha vomitado una vez. También le duele la barriga desde ayer.",[],Hospital
+21 months,female,"Desde hace tres días ha tenido 3 o 4 episodios de diarrea y vómitos al día. Aunque los demás síntomas han mejorado, sigue muy irritable, por eso venimos al hospital.",[],Primary Care Today
+12 years,male,"Desde hace 3-4 horas tiene dificultad para respirar. Llevaba cuatro días con fiebre, tos seca y algún vómito. También le duele el cuello desde hace dos semanas.",[],Primary Care Today
+6 years,male,Nos dijeron que tiene proteinuria y queremos que lo revisen.,[],Hospital
+1 month,male,"Desde hace 48 horas rechaza las tomas y vomita unas tres veces al día, justo desde que empezó a tomar hierro por boca.",[],Primary Care Today
+6 years,male,"Desde hace tres meses, alrededor de la una de la madrugada se despierta muy alterado, parece asustado y se sienta en la cama. Por la mañana no se acuerda de nada.",[],PC Appointment
+10 years,male,Desde hace un mes le duele la rodilla izquierda a ratos; es un dolor que va y viene.,[],PC Appointment
+2 years,female,"Tiene fiebre desde hace tres días, pero no tiene otros síntomas.",[],PC Appointment
+6 months,male,"Desde ayer tiene diarrea con sangre, pero sin fiebre, vómitos ni malestar general.",[],Primary Care Today
+1 month,male,"Después de tomar por primera vez un biberón con leche artificial, le salió una urticaria por todo el cuerpo. Hasta ese momento solo tomaba pecho.",[],Hospital
+2 years,male,"Tiene varios hematomas en las piernas desde hace siete días, y aunque al principio pensamos que eran por golpes, ahora también tiene petequias, sangra por la nariz y a veces por las encías.",[],Hospital
+7 years,male,Hace un mes le han salido unas manchas blancas en las rodillas.,[],PC Appointment
+12 years,female,Desde hace varios meses se queja de dolor en la rodilla derecha que aparece a menudo.,[],PC Appointment

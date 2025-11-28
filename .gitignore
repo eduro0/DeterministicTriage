@@ -1,3 +1,7 @@
 *.pyc
 .vscode/*
 *.ipynb
+*.txt
+
+specialties/gastro/*
+isolated_guidelines/gastro.md

@@ -13,7 +13,6 @@ class SpecialtyModel(BaseModel, ABC):
     
     # Common fields
     patient_context: PatientContext
-    source_text: Optional[str] = None
     extracted_entities: dict[str, Any] = Field(default_factory=dict)
     
     @abstractmethod

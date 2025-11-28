@@ -1,17 +1,25 @@
 import json, torch
 from transformers import AutoModelForImageTextToText, AutoTokenizer
 from typing import Optional
+import json
+import os
 
-from utils.parsing import _safe_bool
+from utils.parsing import _boolify_strings_rec
+
+def get_model_loc(model_size: int):
+    snapshot_loc = f"/gpfs/projects/bsc14/erodrig/hub/models--numind--NuExtract-2.0-{model_size}B/snapshots/"
+    snapshot_dir = os.listdir(snapshot_loc)[0]
+    return snapshot_loc + snapshot_dir
 
 class Extractor:
     def __init__(
             self,
-            model_name: str = "/gpfs/projects/bsc14/erodrig/hub/models--numind--NuExtract-2.0-2B/snapshots/9672598d6b7a626fc69d252271ec96f03230e222",
+            model_size: int = 2,
             batch_size: int = 1, 
             max_length: int = 10_000, 
             max_new_tokens: int = 4_000
     ):
+        model_name = get_model_loc(model_size)
         self.model = AutoModelForImageTextToText.from_pretrained(
             model_name,
             device_map="auto",                 
@@ -38,7 +46,7 @@ class Extractor:
         return [
             {
                 "role": "system",
-                "content": "You are MedNuExtract, an medical information extraction tool created by NuMind."
+                "content": "You are MedNuExtract, an medical information extraction tool created by NuMind." # explore possibilities of changing the system settings
             },
             {
                 "role": "user",
@@ -60,7 +68,10 @@ class Extractor:
         else:
             icl = ""
             
-        indented_template = json.dumps(json.loads(template), indent=4)
+        try:
+            indented_template = json.dumps(json.loads(template), indent=4)
+        except json.JSONDecodeError as e:
+            raise ValueError(f"Template has wrong format:\n{e}")
 
         icl_context = f"""# Template:\n{indented_template}\n{icl}"""
         return self.format_prompt(text, icl_context)
@@ -70,47 +81,9 @@ class Extractor:
         return self.tokenizer.apply_chat_template(
             messages, tokenize=False, add_generation_prompt=True,
         )
-    
-    def _boolify_strings_rec(self, json_obj: Optional[dict], template: str) -> Optional[dict]:
-        """
-        NuExtract doesn't have automatic boolean assignations, so we first let it choose between 'True' and 'False', and then use this function to transform it.
-        The boolean values might be nested, and so we recursively call this function."""
-        if not json_obj:
-            return None
-        json_template = json.loads(template)
-        output_json = {}
-        for k, v in json_obj.items():
-            if json_template[k] == ["True", "False"]:
-                if not v:
-                    v = False
-                else:
-                    v = _safe_bool(v)
-            elif isinstance(v, dict):
-                v = self._boolify_strings_rec(v, json.dumps(json_template[k]))
-            
-            output_json[k] = v
-        return output_json
 
-    # response post processing: go from the full set of messages -> output -> json formated output (with bool vals where needed)
-    @staticmethod
-    def _safe_parse(json_str: str) -> Optional[dict]:
-        try:
-            return json.loads(json_str)
-        except json.JSONDecodeError:
-            return None
-    
-    def predict_NuExtract(self, text: str, template: str, examples: Optional[list[dict[str, str]]]=None) -> Optional[dict]:
-        """
-        Extract structured information from texts using NuExtract model
-        
-        Args:
-            texts: a text string to extract from
-            template: JSON template defining extraction schema
-            
-        Returns:
-            dictionary with extracted information
-        """
-        messages = self.construct_messages(text, template, examples)
+
+    def infer(self, messages: list[dict]) -> str:
         with torch.no_grad():
             inputs = self.prepare_inputs(messages) 
             encodings = self.tokenizer(
@@ -138,8 +111,26 @@ class Extractor:
                 skip_special_tokens=True,
                 clean_up_tokenization_spaces=False
             )
-            response = response_list[0] # in this case, we only consider one extraction at a time
+        return response_list[0] # current implementation only considers one extraction at a time
+    
+    def predict_NuExtract(self, text: str, template: str, examples: Optional[list[dict[str, str]]]=None) -> tuple[Optional[dict], str]:
+        """
+        Extract structured information from texts using NuExtract model
+        
+        Args:
+            text: a text string to extract from
+            template: JSON template defining extraction schema
+            
+        Returns:
+            dictionary with extracted information
+        """
+        messages = self.construct_messages(text, template, examples)
+        raw_response = self.infer(messages)
 
-        parsed_response = self._safe_parse(response)
-
-        return self._boolify_strings_rec(parsed_response, template)
+        try:
+            parsed_response = json.loads(raw_response)
+        except json.JSONDecodeError:
+            print("Extractor response didn't parse correctly")
+            return None, raw_response
+        
+        return _boolify_strings_rec(parsed_response, template), raw_response

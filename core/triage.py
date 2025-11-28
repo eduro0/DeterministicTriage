@@ -49,7 +49,7 @@ class TriageSystem:
         # Extract information
         template = model_class.get_extraction_template()
         examples = model_class.get_icl_examples()
-        extraction_results = self.extractor.predict_NuExtract(
+        extraction_results, raw_extraction = self.extractor.predict_NuExtract(
             text=patient_ctx.reason_for_consultation,
             template=template,
             examples=examples
@@ -57,8 +57,7 @@ class TriageSystem:
         
         # Create and populate specialty model
         specialty_model = model_class(
-            patient_context=patient_ctx,
-            source_text=patient_ctx.reason_for_consultation
+            patient_context=patient_ctx
         )
         
         if extraction_results:
@@ -76,6 +75,7 @@ class TriageSystem:
         # Apply triage rules
         result = ruler.apply_triage(specialty_model)
         result.metadata["model_data"] = specialty_model.model_dump()
+        result.extraction_raw = raw_extraction
 
         return result
     
@@ -84,7 +84,7 @@ class TriageSystem:
         age_str: str,
         reason_text: str,
         sex: Optional[str] = None,
-        specialties_override: list[str] = []
+        specialties_subset: list[str] = []
     ) -> list[TriageResult]:
         """
         Main entry point for triaging a patient.
@@ -108,7 +108,11 @@ class TriageSystem:
         )
         
         # Identify specialty / specialties
-        specialty_names = set(specialties_override).union(self.identify_specialties(reason_text))
+        # specialty_names = set(specialties_override).union(self.identify_specialties(reason_text)) # for now, there isn't a specialty identification module
+        if len(specialties_subset) > 0:
+            specialty_names = set(specialties_subset).intersection(self.specialties) # for now, there isn't a specialty identification module
+        else:
+            specialty_names = self.specialties
         
         if not specialty_names:
             return [TriageResult(

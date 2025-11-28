@@ -21,6 +21,7 @@ class TriageResult(BaseModel):
     confidence: float = 1.0  # For future ML integration
     timestamp: datetime = Field(default_factory=datetime.now)
     metadata: dict[str, Any] = Field(default_factory=dict)
+    extraction_raw: str = ""  # Raw extraction output for debugging
 
 
 class PatientContext(BaseModel):
