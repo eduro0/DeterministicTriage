@@ -12,7 +12,7 @@
 
 ## **Class 2: Semi-Urgent**
 
-* **Minor Neurological Disorders**
+* **Moderate Neurological Disorders**
   * Mild to moderate headache.
   * A single seizure lasting less than 5 minutes that stopped spontaneously with complete recovery, in the context of a typical febrile seizure or a patient with a known history of seizures.
   * Dizziness or vertigo.
@@ -21,7 +21,6 @@
 ## **Class 3: Non-Urgent / Routine**
 
 * **Minor Neurological Disorders**
-
   * Loss of smell or taste.
   * Tics without other associated symptoms.
   * Sleep disorders without alarm signs.

@@ -5,16 +5,13 @@ from core.models import TriageResult, TriageLevel
 
 class FeverRuler(SpecialtyRuler[FeverModel]):
     """Triage rules for fever cases"""
+    specialty_name: str = "fever"
     
-    @property
-    def specialty_name(self) -> str:
-        return "fever"
-    
-    def apply_triage(self, model: FeverModel) -> TriageResult:
+    def apply_triage(self) -> TriageResult:
         """Apply deterministic fever triage rules"""
         
         # URGENT: sepsis signs
-        if model.has_sepsis_signs:
+        if self.model.has_sepsis_signs:
             return TriageResult(
                 level=TriageLevel.URGENT,
                 reason="fever with sepsis signs",
@@ -22,7 +19,7 @@ class FeverRuler(SpecialtyRuler[FeverModel]):
             )
         
         # URGENT: neonate
-        if model.is_neonate:
+        if self.patient_ctx.is_neonate:
             return TriageResult(
                 level=TriageLevel.URGENT,
                 reason="neonate with fever",
@@ -30,7 +27,7 @@ class FeverRuler(SpecialtyRuler[FeverModel]):
             )
         
         # URGENT: immunosuppressed
-        if model.immunosuppressed:
+        if self.model.immunosuppressed:
             return TriageResult(
                 level=TriageLevel.URGENT,
                 reason="fever with vulnerable condition",
@@ -38,7 +35,7 @@ class FeverRuler(SpecialtyRuler[FeverModel]):
             )
         
         # URGENT: suspected tropical disease
-        if model.recent_tropical_travel_flag:
+        if self.model.recent_tropical_travel:
             return TriageResult(
                 level=TriageLevel.URGENT,
                 reason="fever with suspected tropical disease",
@@ -46,7 +43,7 @@ class FeverRuler(SpecialtyRuler[FeverModel]):
             )
         
         # URGENT: long duration
-        duration = model.fever_duration_days
+        duration = self.model.fever_duration_days
         if duration is not None and duration > 7:
             return TriageResult(
                 level=TriageLevel.URGENT,
@@ -55,7 +52,7 @@ class FeverRuler(SpecialtyRuler[FeverModel]):
             )
         
         # Age-based rules
-        age_months = model.patient_context.age_months
+        age_months = self.patient_ctx.age_months
         
         if age_months is not None and age_months < 24:
             if duration is not None and duration > 1:

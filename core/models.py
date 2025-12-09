@@ -33,3 +33,8 @@ class PatientContext(BaseModel):
     
     class Config:
         extra = "allow"  # Allow additional fields
+    
+    @property
+    def is_neonate(self) -> bool:
+        """Check if patient is a neonate (0-28 days)"""
+        return self.age_months is not None and self.age_months <= 1

@@ -1,40 +1,94 @@
 from ..base import SpecialtyModel
-from .icl import FEVER_EXTRACTION_TEMPLATE, FEVER_ICL_EXAMPLES
-from core.models import PatientContext
-from utils.parsing import _safe_bool, _duration_2_days, _temp_2_celcius
-from typing import Optional, Any
+from utils.parsing import _duration_2_days, _temp_2_celcius
+from typing import Optional, Any, Literal
+from guidance import system, user, assistant, json as gen_json
+from pydantic import BaseModel, Field, ConfigDict
 
+
+## Still want to implement nested models, but not for now
+class FeverDuration(BaseModel):
+    quantity: float = Field(
+        ge=0, 
+        description="The numeric value representing how long the fever has lasted."
+    )
+    time_unit: Literal["hour", "day", "week", "month"] = Field(
+        description="The unit of time associated with the duration quantity."
+    )
+
+class Temperature(BaseModel):
+    degrees: float = Field(
+        ge=30, # 86 ºF
+        le=115, # 46 ºC
+        description="The recorded body temperature value."
+    )
+    temp_unit: Literal["celcius", "fahrenheit"] = Field(
+        description="The scale used for the temperature measurement."
+    )
 
 class FeverModel(SpecialtyModel):
-    """Fever-specific clinical model"""
-    
-    # Quantitative fields
-    fever_duration_days: Optional[float] = None
-    temperature_celsius: Optional[float] = None
+    model_config = ConfigDict(extra="forbid")
 
-    # Symptom flags
-    lethargy: bool = False
-    irritability: bool = False
-    non_blanching_rash: bool = False
-    cold_extremities: bool = False
-    pale_skin: bool = False
-    weak_pulses: bool = False
-    immunosuppressed: bool = False
-    recent_tropical_travel_flag: bool = False
+    # # Nested Models
+    # fever_duration: Optional[FeverDuration] = Field(
+    #     default=None, 
+    #     description="The total duration of the fever episode."
+    # )
+    # temperature: Optional[Temperature] = Field(
+    #     default=None, 
+    #     description="The specific temperature reading if available."
+    # )
 
-    @classmethod
-    def get_extraction_template(cls) -> str:
-        return FEVER_EXTRACTION_TEMPLATE
+    fever_duration_quantity: Optional[float] = Field(
+        ge=0, 
+        description="The numeric value representing how long the fever has lasted."
+    )
     
-    @classmethod
-    def get_icl_examples(cls) -> list[dict[str,str]]:
-        return FEVER_ICL_EXAMPLES
+    fever_duration_time_unit: Optional[Literal["hour", "day", "week", "month"]] = Field(
+        description="The unit of time associated with the duration quantity."
+    )
+
+    fever_temperature_degrees: float = Field(
+        ge=30, # 86 ºF
+        le=115, # 46 ºC
+        description="The recorded body temperature value."
+    )
+
+    fever_temperature_unit: Literal["celcius", "fahrenheit"] = Field(
+        description="The scale used for the temperature measurement."
+    )
     
-    def validate_for_triage(self) -> bool:
-        """Check if we have minimum required data, case specific"""
-        return (
-            self.patient_context.age_months is not None and self.fever_duration_days is not None 
-        )
+    lethargy: Optional[bool] = Field(
+        default=None, 
+        description="True if patient exhibits extreme tiredness or lack of energy."
+    )
+    irritability: Optional[bool] = Field(
+        default=None, 
+        description="True if patient (especially a child) is easily annoyed or angered."
+    )
+    non_blanching_rash: Optional[bool] = Field(
+        default=None, 
+        description="True if a rash is present that does not fade under pressure (glass test). Distinguish from generic rashes."
+    )
+    cold_extremities: Optional[bool] = Field(
+        default=None, 
+        description="True if patient reports abnormal cold in hands and feet despite the presence of fever."
+    )
+    pale_skin: Optional[bool] = Field(
+        default=None, 
+        description="True if skin appears unusually light or washed out (pallor)."
+    )
+    weak_pulses: Optional[bool] = Field(
+        default=None, 
+        description="True if peripheral pulses are difficult to palpate or thready."
+    )
+    immunosuppressed: Optional[bool] = Field(
+        default=None, 
+        description="True if patient has a compromised immune system (e.g., chemotherapy, steroids, HIV)."
+    )
+    recent_tropical_travel: Optional[bool] = Field(
+        default=None, 
+        description="True if patient has traveled to tropical regions recently."
+    )
     
     @property
     def has_poor_perfusion(self) -> bool:
@@ -46,40 +100,67 @@ class FeverModel(SpecialtyModel):
             self.lethargy, self.irritability, 
             self.non_blanching_rash, self.has_poor_perfusion
         ])
+    
+    # @property
+    # def fever_duration_days(self) -> Optional[float]:   
+    #     if self.fever_duration is None:
+    #         return None
+    #     return _duration_2_days(
+    #         self.fever_duration.quantity, 
+    #         self.fever_duration.time_unit
+    #     )
+
+    # @property
+    # def temperature_celcius(self) -> Optional[float]:
+    #     if self.temperature is None:
+    #         return None
+    #     return _temp_2_celcius(
+    #         self.temperature.degrees,
+    #         self.temperature.temp_unit
+    #     )
 
     @property
-    def is_neonate(self) -> bool:
-        return self.patient_context.age_months is not None and self.patient_context.age_months <= 2
+    def fever_duration_days(self) -> Optional[float]:   
+        if self.fever_duration_quantity is None or self.fever_duration_time_unit is None:
+            return None
+        return _duration_2_days(
+            self.fever_duration_quantity, 
+            self.fever_duration_time_unit
+        )
+    
+    @property
+    def temperature_celcius(self) -> Optional[float]:
+        if self.fever_temperature_degrees is None or self.fever_temperature_unit is None:
+            return None
+        return _temp_2_celcius(
+            self.fever_temperature_degrees,
+            self.fever_temperature_unit
+        )
+    
+    @classmethod
+    def run_ie_extractor(cls, reason: str, extractor: Any) -> str:
+        reason = reason.strip()
+        instruction_text = cls.get_model_instructions()
 
-    def populate_from_extraction(self, extracted_data: dict[str, Any]) -> None:
-        """Implementation of abstract method"""
-        if not extracted_data:
-            return
+        with system():
+            system_prompt = (
+                "You are a doctor structuring fever cases into JSON.\n"
+                f"Please follow these definitions for the fields:\n{instruction_text}\n\n"
+            )
+            extractor += system_prompt
         
-        self.extracted_entities = dict(extracted_data)
+        with user():
+            user_prompt = (
+                "Extract the following fever-related information from the patient's reason for consultation:\n"
+                f"Case: {reason}\n"
+                "Provide the output strictly in the specified JSON format."
+            )
+            extractor += user_prompt
         
-        # Duration
-        if dur_json := extracted_data.get("fever_duration"):
-            if dur_json['quantity'] and dur_json['time_unit']:
-                self.fever_duration_days = _duration_2_days(dur_json['quantity'], dur_json['time_unit'].lower())
+        with assistant():
+             extractor += gen_json(
+                name="fever_extraction",
+                schema=cls,
+            )
         
-        # Temperature
-        if temp_json := extracted_data.get("temperature"):
-            if temp_json['degrees'] and temp_json['temp_unit']:
-                self.temperature_celsius = _temp_2_celcius(temp_json['degrees'], temp_json['temp_unit'].lower())
-        
-        # Symptom flags
-        general_map = {
-            "lethargy": "lethargy",
-            "irritability": "irritability",
-            "non_blanching_rash": "non_blanching_rash",
-            "cold_extremities": "cold_extremities",
-            "pale_skin": "pale_skin",
-            "weak_pulses": "weak_pulses",
-            "immunosuppressed": "immunosuppressed",
-            "recent_tropical_travel": "recent_tropical_travel"
-        }
-        
-        for extraction_key, cls_key in general_map.items(): 
-            val = _safe_bool(extracted_data.get(extraction_key))
-            setattr(self, cls_key, val)
+        return extractor["fever_extraction"]

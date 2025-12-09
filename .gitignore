@@ -5,3 +5,6 @@
 
 specialties/gastro/*
 isolated_guidelines/gastro.md
+batch_logs/*
+*.sh
+guidance_test.py
